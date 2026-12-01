@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# aoc-run: Execute AoC solutions
+# Usage: ./aoc-run <day> [pt1|pt2|both] [input|example]
+
+set -e
+
+day="$1"
+part="${2:-both}"
+mode="${3:-input}"
+
+srcdir="src"
+daydir="$srcdir/day$day"
+
+if [ ! -d "$daydir" ]; then
+    echo "[day$day] Directory not found: $daydir"
+    exit 1
+fi
+
+# Select input file
+if [ "$mode" = "example" ]; then
+    if [ ! -f "$daydir/example.txt" ]; then
+        echo "[day$day] No example.txt found"
+        exit 1
+    fi
+    input="$daydir/example.txt"
+else
+    if [ ! -f "$daydir/input.txt" ]; then
+        echo "[day$day] No input.txt found"
+        exit 1
+    fi
+    input="$daydir/input.txt"
+fi
+
+# Run solution
+run_part() {
+    local part_name="$1"
+    local src="$daydir/pt$part_name.*"
+    
+    # Glob expansion
+    src=$(ls $src 2>/dev/null | head -1)
+    if [ -z "$src" ]; then
+        if [ "$part" != "both" ]; then
+            echo "  pt$part_name: solution not found"
+            return 1
+        fi
+        # In 'both' mode, skip missing parts
+        return 0
+    fi
+    
+    echo "  pt$part_name:"
+    case "$src" in
+        *.sh)  bash "$src" < "$input" ;;
+        *.rb)  ruby "$src" < "$input" ;;
+        *.rs)  
+            rustc -O "$src" -o /tmp/aoc_$$ 2>/dev/null
+            /tmp/aoc_$$ < "$input"
+            rm -f /tmp/aoc_$$
+            ;;
+        *.c)   
+            cc -O2 "$src" -o /tmp/aoc_$$ 2>/dev/null
+            /tmp/aoc_$$ < "$input"
+            rm -f /tmp/aoc_$$
+            ;;
+        *.go)  go run "$src" < "$input" ;;
+        *.zig) 
+            zig build-exe -O ReleaseFast "$src" -femit-bin=/tmp/aoc_$$ 2>/dev/null
+            /tmp/aoc_$$ < "$input"
+            rm -f /tmp/aoc_$$
+            ;;
+        *)     echo "Unsupported language: $src"; exit 1 ;;
+    esac
+}
+
+echo "[day$day — $mode input]"
+echo ""
+
+if [ "$part" = "1" ] || [ "$part" = "both" ]; then
+    run_part 1
+fi
+
+if [ "$part" = "2" ] || [ "$part" = "both" ]; then
+    if [ "$part" = "both" ]; then echo ""; fi
+    run_part 2
+fi
+
+echo ""
