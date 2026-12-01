@@ -27,6 +27,12 @@ day%-pt1:
 day%-pt2:
 	@./aoc-run $* 2 input
 
+day%-pt1-example:
+	@./aoc-run $* 1 example
+
+day%-pt2-example:
+	@./aoc-run $* 2 example
+
 day%-example:
 	@./aoc-run $* both example
 
@@ -48,6 +54,8 @@ help:
 	@echo "  make day<N>-example      Run both parts of day N with example.txt"
 	@echo "  make day<N>-pt1          Run part 1 of day N with input.txt"
 	@echo "  make day<N>-pt2          Run part 2 of day N with input.txt"
+	@echo "  make day<N>-pt1-example  Run part 1 of day N with example.txt"
+	@echo "  make day<N>-pt2-example  Run part 2 of day N with example.txt"
 	@echo ""
 	@echo "  make all                 Run all days with input.txt"
 	@echo "  make help                Show this message"
