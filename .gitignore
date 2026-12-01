@@ -1,0 +1,6 @@
+input.txt
+example.txt
+.DS_Store
+*.o
+*.out
+/tmp/aoc_*
