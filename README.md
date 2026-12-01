@@ -42,7 +42,7 @@ make help
 
 | Day | Language | Algorithm Notes | Optimizations |
 |-----|----------|-----------------|---|
-| — | — | — | — |
+| 1 | Rust | HashMap frequency counting of 3-digit IDs, sort by frequency, multiply top 3 | None yet (simple approach sufficient for 2K IDs) |
 
 ## Development Workflow
 
