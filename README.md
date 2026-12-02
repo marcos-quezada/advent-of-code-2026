@@ -42,7 +42,7 @@ make help
 
 | Day | Language | Algorithm Notes | Optimizations |
 |-----|----------|-----------------|---|
-| 1 | Rust | HashMap frequency counting of 3-digit IDs, sort by frequency, multiply top 3 | None yet (simple approach sufficient for 2K IDs) |
+| 1 | Rust | Frequency counting of 3-digit IDs with array lookup, track top/bottom 3 inline, multiply | Array instead of HashMap (O(1) indexing vs hash lookup); skip string allocations; larger BufReader buffer (65KB); unstable sort for final collection |
 
 ## Development Workflow
 
