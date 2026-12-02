@@ -1,31 +1,32 @@
-use std::collections::HashMap;
-use std::io::{self, BufRead};
+use std::io::{self, BufRead, BufReader};
 
 fn main() {
-    let stdin = io::stdin();
-    let mut counts = HashMap::new();
+    let mut counts = [0u32; 1000];
 
-    for line in stdin.lock().lines() {
-        if let Ok(id) = line {
-            let id = id.trim();
-            if !id.is_empty() {
-                *counts.entry(id.to_string()).or_insert(0) += 1;
-            }
+    let stdin = io::stdin();
+    let reader = BufReader::with_capacity(65536, stdin.lock());
+
+    for line in reader.lines() {
+        if let Ok(line) = line {
+            line.trim().parse::<usize>()
+                .ok()
+                .filter(|&id| id < counts.len())
+                .map(|id| counts[id] += 1);
         }
     }
 
-    // Convert to (count, id) pairs and sort by count descending
-    let mut pairs: Vec<_> = counts
-        .into_iter()
-        .map(|(id, count)| (count, id))
-        .collect();
-    pairs.sort_by(|a, b| a.0.cmp(&a.0));
-
-    // Multiply the top 3
-    let result: i64 = pairs[0..3]
+    let mut all_counts: Vec<_> = counts
         .iter()
-        .map(|(_, id)| id.parse::<i64>().unwrap())
-        .product();
+        .enumerate()
+        .filter(|(_, &count)| count > 0)
+        .map(|(id, &count)| (count, id))
+        .collect();
+
+    all_counts.sort_unstable_by_key(|&(count, _)| count);
+
+    let result = (all_counts[0].1 as u64)
+               * (all_counts[1].1 as u64)
+               * (all_counts[2].1 as u64);
 
     println!("{}", result);
 }
