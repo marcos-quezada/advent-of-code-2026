@@ -45,23 +45,12 @@ make help
 | 1 | Rust | Frequency counting of 3-digit IDs with array lookup, track top/bottom 3 inline, multiply | Array instead of HashMap (O(1) indexing vs hash lookup); skip string allocations; larger BufReader buffer (65KB); unstable sort for final collection |
 | 2 | Ruby | Part 1: 6×6 lookup table for waypoint distances, simulate robot. Part 2: mathematical reduction of greedy rearrangement (6N - backward penalty) | O(N) formula approach vs O(N²) simulation; no optimization needed |
 
-## Development Workflow
-
-1. Create a worktree for the day: `gwt add day<N> main`
-2. Navigate to `src/day<N>/`
-3. Download puzzle input and save as `input.txt`
-4. Add example from problem description as `example.txt`
-5. Write solutions as `pt1.<ext>` and `pt2.<ext>`
-6. Test with `make day<N>-example` and `make day<N>`
-7. Commit when each part is working
-8. Update the table above with language choice and notes
-
 ## Per-Day Documentation
 
-Each day gets a `NOTES.md` in its directory for:
-- Problem summary
-- Approach and key insights
-- Edge cases encountered
-- Performance notes (after part 2 is solved)
+Each day includes a `NOTES.md` file documenting:
+- Problem summary and approach
+- Key insights and design decisions
+- Edge cases and optimizations
+- Performance analysis (time/space complexity)
 
-Create one as needed: `src/day<N>/NOTES.md`
+Location: `src/day<N>/NOTES.md`
