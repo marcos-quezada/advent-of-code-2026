@@ -43,6 +43,7 @@ make help
 | Day | Language | Algorithm Notes | Optimizations |
 |-----|----------|-----------------|---|
 | 1 | Rust | Frequency counting of 3-digit IDs with array lookup, track top/bottom 3 inline, multiply | Array instead of HashMap (O(1) indexing vs hash lookup); skip string allocations; larger BufReader buffer (65KB); unstable sort for final collection |
+| 2 | Ruby | Part 1: 6×6 lookup table for waypoint distances, simulate robot. Part 2: greedy rearrangement—always pick next color with max distance | None yet (simulation + sorting acceptable for N=1000) |
 
 ## Development Workflow
 
