@@ -46,6 +46,7 @@ make help
 | 2 | Ruby | Part 1: 6×6 lookup table for waypoint distances, simulate robot. Part 2: mathematical reduction of greedy rearrangement (6N - backward penalty) | O(N) formula approach vs O(N²) simulation; no optimization needed |
 | 3 | Ruby | Part 1: grid-aligned squares via corner detection. Part 2: rotated squares via 2D rotation geometry | Sparse tree indexing for fast corner lookup; O(trees²) is optimal |
 | 4 | Ruby | Barcode seed minimization: test lengths, detect conflicts via divisor banning. Part 1: sum per-barcode seeds. Part 2: single giant concatenated barcode | Divisor pre-detection eliminates impossible lengths; skip empty lines in input |
+| 5 | Go | BFS state exploration of microwave buttons. Part 1: 3-layer bounded search. Part 2: unbounded with 4-digit screen cap | Array-backed visited set for O(1) lookup; pruning rules skip guaranteed no-ops |
 
 ## Per-Day Documentation
 
