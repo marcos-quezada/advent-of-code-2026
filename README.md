@@ -47,6 +47,7 @@ make help
 | 3 | Ruby | Part 1: grid-aligned squares via corner detection. Part 2: rotated squares via 2D rotation geometry | Sparse tree indexing for fast corner lookup; O(trees²) is optimal |
 | 4 | Ruby | Barcode seed minimization: test lengths, detect conflicts via divisor banning. Part 1: sum per-barcode seeds. Part 2: single giant concatenated barcode | Divisor pre-detection eliminates impossible lengths; skip empty lines in input |
 | 5 | Go | BFS state exploration of microwave buttons. Part 1: 3-layer bounded search. Part 2: unbounded with 4-digit screen cap | Array-backed visited set for O(1) lookup; pruning rules skip guaranteed no-ops |
+| 6 | Ruby | Graph structure navigation. Part 1: L-shaped walk from corner to center. Part 2: Cramer's rule coordinate transformation | Grid properties exploited (degree sequence); anchor-based linear system solving |
 
 ## Per-Day Documentation
 
