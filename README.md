@@ -48,6 +48,7 @@ make help
 | 4 | Ruby | Barcode seed minimization: test lengths, detect conflicts via divisor banning. Part 1: sum per-barcode seeds. Part 2: single giant concatenated barcode | Divisor pre-detection eliminates impossible lengths; skip empty lines in input |
 | 5 | Go | BFS state exploration of microwave buttons. Part 1: 3-layer bounded search. Part 2: unbounded with 4-digit screen cap | Array-backed visited set for O(1) lookup; pruning rules skip guaranteed no-ops |
 | 6 | Ruby | Graph structure navigation. Part 1: L-shaped walk from corner to center. Part 2: Cramer's rule coordinate transformation | Grid properties exploited (degree sequence); anchor-based linear system solving |
+| 7 | Ruby | Coordinate resolution. Part 1: recursive DAG resolution with memoization. Part 2: circular dependencies via Gaussian elimination | Dead-end variable pruning; floating-point arithmetic rounded to integers |
 
 ## Per-Day Documentation
 
