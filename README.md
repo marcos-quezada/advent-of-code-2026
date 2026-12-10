@@ -49,6 +49,7 @@ make help
 | 5 | Go | BFS state exploration of microwave buttons. Part 1: 3-layer bounded search. Part 2: unbounded with 4-digit screen cap | Array-backed visited set for O(1) lookup; pruning rules skip guaranteed no-ops |
 | 6 | Ruby | Graph structure navigation. Part 1: L-shaped walk from corner to center. Part 2: Cramer's rule coordinate transformation | Grid properties exploited (degree sequence); anchor-based linear system solving |
 | 7 | Ruby | Coordinate resolution. Part 1: recursive DAG resolution with memoization. Part 2: circular dependencies via Gaussian elimination | Dead-end variable pruning; floating-point arithmetic rounded to integers |
+| 8 | Go | String extension via recursive backward tracing. Part 1: position lookup in extended string. Part 2: massive positions (10^14+) via int64 | Quadratic formula for step calculation; floating-point safeguards; O(√pos) recursion depth |
 
 ## Per-Day Documentation
 
