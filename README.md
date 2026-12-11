@@ -50,6 +50,7 @@ make help
 | 6 | Ruby | Graph structure navigation. Part 1: L-shaped walk from corner to center. Part 2: Cramer's rule coordinate transformation | Grid properties exploited (degree sequence); anchor-based linear system solving |
 | 7 | Ruby | Coordinate resolution. Part 1: recursive DAG resolution with memoization. Part 2: circular dependencies via Gaussian elimination | Dead-end variable pruning; floating-point arithmetic rounded to integers |
 | 8 | Go | String extension via recursive backward tracing. Part 1: position lookup in extended string. Part 2: massive positions (10^14+) via int64 | Quadratic formula for step calculation; floating-point safeguards; O(√pos) recursion depth |
+| 9 | Go | Circuit board trace deduction. Part 1: local constraint propagation. Part 2: MRV backtracking with premature loop detection | Bit masks for directions; most-constrained variable heuristic; early termination on invalid loops |
 
 ## Per-Day Documentation
 
